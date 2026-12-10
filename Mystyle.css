@@ -1,0 +1,646 @@
+/* ==========================
+1. Root Variables & Reset
+   ========================== */
+:root {
+    --bg: #0f172a;
+    --panel: #111827;
+    --panel-raised: #1e293b;
+    --panel-hover: #334155;
+    --panel-light: #f8fafc;
+    --primary: #22d3ee;
+    --primary-dark: #06b6d4;
+    --warm: #ff7a59;
+    --text: #e2e8f0;
+    --muted: #cbd5e1;
+    --heading: #0f172a;
+    --shadow: rgba(15, 23, 42, 0.18);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scrollbar-width: auto;
+    scrollbar-color: transparent var(--bg);
+}
+
+html.show {
+    scrollbar-color: var(--primary) var(--bg);
+}
+
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+}
+
+html.show::-webkit-scrollbar-thumb {
+    background-color: gray;
+}
+
+body {
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+/* ==========================
+2. Header & Navigation
+   ========================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(15, 23, 42, 0.92);
+    border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+    margin-top: 10px;
+    border-radius: 30px;
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 72px;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    color: var(--muted);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #ffffff;
+}
+
+/* ==========================
+3. Hero Section
+   ========================== */
+.hero {
+    min-height: min(760px, calc(100vh - 72px));
+    padding: clamp(4rem, 9vw, 7rem) 0;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.hero-text {
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+.hero-text h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    margin-bottom: 0.7rem;
+}
+
+.hero-text h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-text p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: rgba(226, 232, 240, 0.9);
+}
+
+/* ==========================
+4. Common Info Sections
+   ========================== */
+.info-section {
+    padding: clamp(4rem, 8vw, 6.5rem) 0;
+    display: flex;
+    align-items: center;
+}
+
+.alt-bg {
+    background: var(--bg);
+    color: #ffffff;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin-bottom: 1.75rem;
+}
+
+.section-heading h3 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    line-height: 1.2;
+}
+
+/* ==========================
+5. About Section
+   ========================== */
+.about-box {
+    background: rgba(34, 211, 238, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.16);
+    border-radius: 20px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.about-box p {
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.btn {
+    /* Layout & Alignment */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* it is useful when you add icon */
+    margin: 1.25rem 0 0;
+    padding: 0.75rem 1.5rem;
+    /* Symmetrical, balanced breathing room */
+
+    /* Typography */
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    /* Cleaner than hardcoding ALL CAPS in HTML */
+    text-decoration: none;
+    color: var(--bg);
+    /* Styling & Depth */
+    background-color: var(--primary);
+    border: none;
+    border-radius: 9999px;
+    /* Creates a true, smooth pill shape */
+    box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+
+    /* Interaction */
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover State */
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    /* Subtle lift */
+    box-shadow: 0 6px 16px rgba(6, 182, 212, 0.4);
+}
+
+/* Active (Click) State */
+.btn:active {
+    transform: translateY(0);
+    /* Tactile press-down feel */
+    box-shadow: 0 2px 6px rgba(6, 182, 212, 0.3);
+}
+
+/* Keyboard Accessibility */
+.btn:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ==========================
+6. Skills Section
+   ========================== */
+.Skill {
+    width: 100%;
+    padding: 36px 28px;
+    border-radius: 16px;
+    background-color: var(--panel);
+    border: 1px solid rgba(34, 211, 238, 0.14);
+    text-align: center;
+}
+
+.skill-subtitle {
+    font-size: 0.95rem;
+    color: #d4d4d8;
+    margin-bottom: 6px;
+}
+
+.skill-subtitle span {
+    color: var(--warm);
+    font-weight: 600;
+}
+
+.skill-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 34px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 24px 28px;
+}
+
+.Cdesign {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    aspect-ratio: 1.28 / 1;
+    min-height: 112px;
+    padding: 16px 14px;
+    border-radius: 10px;
+    background-color: var(--panel-raised);
+    border: 1px solid rgba(34, 211, 238, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.Cdesign:hover {
+    transform: translateY(-3px);
+    background-color: var(--panel-hover);
+    border-color: rgba(34, 211, 238, 0.3);
+}
+
+.Cdesign img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.Cdesign p {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+/* ==========================
+8. Project Section
+   ========================== */
+.PSkill {
+    width: 100%;
+    padding: 36px 28px;
+    border-radius: 16px;
+    background-color: var(--panel);
+    border: 1px solid rgba(34, 211, 238, 0.14);
+    text-align: center;
+}
+.Pcards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 28px;
+}
+
+.Pdesign {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    padding: 16px 14px;
+    border-radius: 10px;
+    background-color: var(--panel-raised);
+    border: 1px solid rgba(34, 211, 238, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.Pdesign:hover {
+    transform: translateY(-3px);
+    background-color: var(--panel-hover);
+    border-color: rgba(34, 211, 238, 0.3);
+}
+
+.Pdesign b {
+    color: var(--warm);
+}
+/* ==========================
+7. Contact Section
+   ========================== */
+.contact-box {
+    background: rgba(34, 211, 238, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.16);
+    border-radius: 22px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 3rem);
+    align-items: center;
+}
+
+/* Left Letter Panel */
+.letter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.letter-panel h3 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.letter-text {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.letter-signature {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sign-off {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.sign-name {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #f8fafc;
+}
+
+/* Right Form Panel */
+.form-panel {
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid rgba(34, 211, 238, 0.14);
+    border-radius: 18px;
+    padding: 1.5rem;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.contact-form label {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 12px;
+    font: inherit;
+    background: #fff;
+    color: var(--heading);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid rgba(34, 211, 238, 0.4);
+    border-color: var(--primary);
+}
+
+.submit-btn {
+    width: fit-content;
+    padding: 0.85rem 1.4rem;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--bg);
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
+/* ==========================
+8. Footer & Social Icons
+   ========================== */
+.site-footer {
+    background: var(--bg);
+    border-top: 1px solid rgba(34, 211, 238, 0.16);
+    padding: 1.5rem 0;
+    color: var(--muted);
+}
+
+.footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.social-icons a {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    background-color: #e2e8f0;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background-color: var(--warm);
+    color: var(--bg);
+    transform: translateY(-2px);
+}
+
+.social-icons svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* ==========================
+9. Responsive Design
+   ========================== */
+/* Laptop & tablet landscape */
+@media (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .Pcards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+
+    .nav-wrapper,
+    .hero-content,
+    .contact-layout {
+        display: block;
+        text-align: center;
+    }
+
+    .footer-wrapper {
+        text-align: center;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .brand {
+        display: block;
+        padding-top: 1rem;
+        text-align: center;
+    }
+
+    .main-nav {
+        justify-content: center;
+        padding: 0.8rem 0 1rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 5rem 0;
+    }
+
+    .hero-text,
+    .about-box,
+    .contact-box,
+    .form-panel,
+    .letter-panel {
+        text-align: center;
+    }
+
+    .Skill {
+        padding: 28px 18px;
+    }
+
+    .info-section {
+        padding: 4.5rem 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .Cdesign {
+        aspect-ratio: 1.2 / 1;
+        min-height: 104px;
+    }
+
+    .Cdesign img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .social-icons {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .submit-btn {
+        margin: 0 auto;
+    }
+}
+
+/* Mobile phone */
+@media (max-width: 480px) {
+    .cards,
+    .Pcards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .Pcards {
+        grid-template-columns: 1fr;
+    }
+
+    .Cdesign {
+        aspect-ratio: 1.25 / 1;
+        min-height: 98px;
+        padding: 12px 10px;
+        gap: 10px;
+    }
+
+    .Cdesign img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .Cdesign p {
+        font-size: 0.82rem;
+    }
+}
