@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arjun Yadav | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="Mystyle.css">
 </head>
 
@@ -18,7 +23,7 @@
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#project">Project</a>
-                <a href="#contact">Contact</a>
+                <a href="#contact" style="color: red;">Contact Me</a>
             </nav>
         </div>
     </header>
@@ -26,37 +31,69 @@
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero">
+            <div class="hero-bg-grid" aria-hidden="true"></div>
             <div class="container hero-content">
                 <div class="hero-text">
                     <p class="eyebrow">Hello, I’m</p>
-                    <h1>Arjun Yadav</h1>
-                    <h2>Programmer &amp; Problem Solver</h2>
+                    <h1><span class="text-gradient">Arjun</span> Yadav</h1>
+                    <h2>Programmer <span class="accent-slash">//</span> Problem Solver</h2>
                     <p>
                         I build clean, practical digital solutions by turning ideas into real-world products.
                         I enjoy learning, collaborating, and creating experiences that are useful and memorable.
                     </p>
+                    <div class="hero-actions">
+                        <a href="#project" class="btn">View Projects</a>
+                        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+                    </div>
+                </div>
+                <div class="photo">
+                    <img src="Arjun_photo.jpeg" alt="Arjun">
                 </div>
             </div>
         </section>
 
         <!-- About Section -->
         <section id="about" class="info-section">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="eyebrow">About</p>
-                    <h3>Dedicated to building smart, meaningful solutions.</h3>
+            <div class="container about-layout">
+
+                <!-- Left side -->
+                <div class="about-content">
+                    <div class="section-heading">
+                        <p class="eyebrow">About</p>
+                        <h3>Dedicated to building smart, meaningful solutions.</h3>
+                    </div>
+
+                    <div class="about-box">
+                        <p>
+                            I am a passionate programmer who enjoys solving problems with structure, creativity, and
+                            attention to detail. From developing web interfaces to writing efficient logic, I focus on
+                            creating quality work that is easy to use and built to last.
+                        </p>
+                    </div>
+
+                    <a href="/resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">Resume</a>
                 </div>
-                <div class="about-box">
-                    <p>
-                        I am a passionate programmer who enjoys solving problems with structure, creativity, and
-                        attention to detail.
-                        From developing web interfaces to writing efficient logic, I focus on creating quality work that
-                        is easy to use and built to last.
-                    </p>
-                </div>
-                <a href="/resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">
-                    Resume
-                </a>
+
+                <!-- Right side -->
+                <aside class="profiles">
+                    <h3>Coding Profiles</h3>
+                    <a href="https://www.hackerrank.com/profile/arjunyadav744181" target="_blank"
+                        rel="noopener noreferrer">
+                        HackerRank <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://leetcode.com/u/ArjunYadav108/" target="_blank" rel="noopener noreferrer">
+                        LeetCode <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.geeksforgeeks.org/profile/arjunyadaf5d7?tab=activity" target="_blank"
+                        rel="noopener noreferrer">
+                        GeeksforGeeks <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://pathfinder.w3schools.com/my-progress?_gl=1*io9vkg*_ga*MTM1NjA3Mzc5My4xNzk0OTMzNDcy*_ga_9YNMTB56NB*czE3OTY5OTU1NzYkbzE5JGcwJHQxNzk2OTk1NTgyJGo2MCRsMCRoMA..*_gcl_au*MTE2MDAzMzU4Mi4xNzk0OTMzNDc0"
+                        target="_blank" rel="noopener noreferrer">
+                        W3Schools <span aria-hidden="true">↗</span>
+                    </a>
+                </aside>
+
             </div>
         </section>
 
