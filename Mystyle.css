@@ -14,6 +14,8 @@
     --muted: #cbd5e1;
     --heading: #0f172a;
     --shadow: rgba(15, 23, 42, 0.18);
+      --text-muted: #94a3b8;
+      --tag-bg: rgba(56, 189, 248, 0.1);
 }
 
 *,
@@ -114,7 +116,6 @@ a {
     font-weight: 600;
     transition: color 0.2s ease;
 }
-
 .main-nav a:hover {
     color: #ffffff;
 }
@@ -389,66 +390,76 @@ a {
     border-radius: 16px;
     background-color: var(--panel);
     border: 1px solid rgba(34, 211, 238, 0.14);
-    text-align: center;
 }
+.services-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
 
-.skill-subtitle {
-    font-size: 0.95rem;
-    color: #d4d4d8;
-    margin-bottom: 6px;
-}
+    .service-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      background: var(--panel-raised);
+      border: 1px solid var(--panel-hover);
+      border-radius: 12px;
+      padding: 28px 32px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
 
-.skill-subtitle span {
-    color: var(--warm);
-    font-weight: 600;
-}
+    .service-row:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
 
-.skill-title {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 34px;
-}
+    .service-number {
+      font-size: 3.5rem;
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--primary);
+      min-width: 90px;
+      letter-spacing: -0.03em;
+      user-select: none;
+    }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 24px 28px;
-}
+    .service-content {
+      flex: 1;
+    }
 
-.Cdesign {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    aspect-ratio: 1.28 / 1;
-    min-height: 112px;
-    padding: 16px 14px;
-    border-radius: 10px;
-    background-color: var(--panel-raised);
-    border: 1px solid rgba(34, 211, 238, 0.08);
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
+    .service-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--panel-light);
+      margin-bottom: 8px;
+    }
 
-.Cdesign:hover {
-    transform: translateY(-3px);
-    background-color: var(--panel-hover);
-    border-color: rgba(34, 211, 238, 0.3);
-}
+    .service-description {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
 
-.Cdesign img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-.Cdesign p {
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #ffffff;
-    line-height: 1.2;
-}
+    .skill-tags span {
+      background: var(--tag-bg);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
 
 /* ==========================
 8. Project Section
