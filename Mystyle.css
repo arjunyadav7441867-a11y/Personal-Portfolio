@@ -14,10 +14,9 @@
     --muted: #cbd5e1;
     --heading: #0f172a;
     --shadow: rgba(15, 23, 42, 0.18);
-      --text-muted: #94a3b8;
-      --tag-bg: rgba(56, 189, 248, 0.1);
+    --text-muted: #94a3b8;
+    --tag-bg: rgba(56, 189, 248, 0.1);
 }
-
 *,
 *::before,
 *::after {
@@ -27,6 +26,7 @@
 }
 
 html {
+    font-size: 90%;
     scrollbar-width: auto;
     scrollbar-color: transparent var(--bg);
 }
@@ -73,7 +73,7 @@ a {
 }
 
 .container {
-    width: min(1100px, 90%);
+    width: min(68.75rem, 90%);
     margin: 0 auto;
 }
 
@@ -85,7 +85,8 @@ a {
     top: 0;
     z-index: 10;
     backdrop-filter: blur(10px);
-    background: rgba(15, 23, 42, 0.92);
+    background: rgba(15, 23, 42, 0.5);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     border-bottom: 1px solid rgba(34, 211, 238, 0.2);
     margin-top: 10px;
     border-radius: 30px;
@@ -116,6 +117,7 @@ a {
     font-weight: 600;
     transition: color 0.2s ease;
 }
+
 .main-nav a:hover {
     color: #ffffff;
 }
@@ -152,12 +154,10 @@ a {
     grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr);
     align-items: center;
     gap: clamp(2rem, 4vw, 3.5rem);
-    width: 100%;
 }
 
 .hero-text {
     text-align: left;
-    padding-left: clamp(1rem, 3vw, 2.5rem);
 }
 
 .eyebrow {
@@ -242,7 +242,7 @@ a {
     box-shadow:
         0 20px 45px rgba(0, 0, 0, 0.45),
         0 0 0 6px rgba(34, 211, 238, 0.06);
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .photo:hover {
@@ -391,75 +391,68 @@ a {
     background-color: var(--panel);
     border: 1px solid rgba(34, 211, 238, 0.14);
 }
-.services-container {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
 
-    .service-row {
-      margin-top: 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 40px;
-      background: var(--panel-raised);
-      border: 1px solid var(--panel-hover);
-      border-radius: 12px;
-      padding: 28px 32px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+.service-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    background: var(--panel-raised);
+    border: 1px solid var(--panel-hover);
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
 
-    .service-row:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-    }
+.service-row:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
 
-    .service-number {
-      font-size: 3.5rem;
-      font-weight: 900;
-      line-height: 0.95;
-      color: var(--primary);
-      min-width: 90px;
-      letter-spacing: -0.03em;
-      user-select: none;
-    }
+.service-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--primary);
+    min-width: 90px;
+    letter-spacing: -0.03em;
+    user-select: none;
+}
 
-    .service-content {
-      flex: 1;
-    }
+.service-content {
+    flex: 1;
+}
 
-    .service-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--panel-light);
-      margin-bottom: 8px;
-    }
+.service-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--panel-light);
+    margin-bottom: 8px;
+}
 
-    .service-description {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin-bottom: 16px;
-    }
+.service-description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 620px;
+    margin-bottom: 16px;
+}
 
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-    .skill-tags span {
-      background: var(--tag-bg);
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
+.skill-tags span {
+    background: var(--tag-bg);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
 
 /* ==========================
 8. Project Section
@@ -472,6 +465,7 @@ a {
     border: 1px solid rgba(34, 211, 238, 0.14);
     text-align: center;
 }
+
 .Pcards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -501,6 +495,7 @@ a {
 .Pdesign b {
     color: var(--warm);
 }
+
 /* ==========================
 7. Contact Section
    ========================== */
@@ -523,6 +518,13 @@ a {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    background: rgba(15, 23, 42, 0.82);
+    border-radius: 18px;
+    padding: 1.5rem;
+}
+
+.contact {
+    background: url("BackgroundImage.jpg") center / cover no-repeat;
 }
 
 .letter-panel h3 {
@@ -663,11 +665,6 @@ a {
    ========================== */
 /* Laptop & tablet landscape */
 @media (max-width: 1024px) {
-    .cards {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
-    }
-
     .Pcards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -721,21 +718,6 @@ a {
         padding: 4.5rem 0;
     }
 
-    .cards {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .Cdesign {
-        aspect-ratio: 1.2 / 1;
-        min-height: 104px;
-    }
-
-    .Cdesign img {
-        width: 36px;
-        height: 36px;
-    }
-
     .social-icons {
         justify-content: center;
         padding: 0;
@@ -748,6 +730,7 @@ a {
 
 /* Mobile phone */
 @media (max-width: 480px) {
+
     .cards,
     .Pcards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -758,21 +741,6 @@ a {
         grid-template-columns: 1fr;
     }
 
-    .Cdesign {
-        aspect-ratio: 1.25 / 1;
-        min-height: 98px;
-        padding: 12px 10px;
-        gap: 10px;
-    }
-
-    .Cdesign img {
-        width: 32px;
-        height: 32px;
-    }
-
-    .Cdesign p {
-        font-size: 0.82rem;
-    }
     .about-layout {
         gap: 1.5rem;
     }
