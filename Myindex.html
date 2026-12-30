@@ -47,7 +47,7 @@
                         <a href="#project" class="btn">View Projects</a>
                         <a href="#contact" class="btn btn-outline">Let's Talk</a>
                     </div>
-                    <div class="social-icons"> 
+                    <div class="social-icons">
                         <!-- GitHub -->
                         <a href="https://github.com/arjunyadav7441867-a11y" target="_blank" rel="noopener noreferrer"
                             aria-label="GitHub">
@@ -57,8 +57,8 @@
                             </svg>
                         </a>
                         <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/arjun-yadav-288b7b36b"
-                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <a href="https://www.linkedin.com/in/arjun-yadav-288b7b36b" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn">
                             <svg viewBox="0 0 24 24">
                                 <path
                                     d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
@@ -262,7 +262,10 @@
 
                 <!-- Right Column: Contact Form -->
                 <div class="form-panel">
-                    <form class="contact-form">
+                    <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
+                        <input type="hidden" name="access_key" value="18071aed-ed6c-455b-9909-581b39e6377d">
+                        <input type="hidden" name="from_name" value="Arjun_Portfolio">
+                        <input type="hidden" name="subject" value="New message from Arjun_Portfolio">
                         <label for="name">
                             <span>Name</span>
                             <input type="text" id="name" name="name" placeholder="Your name" required />
@@ -273,7 +276,8 @@
                         </label>
                         <label for="message">
                             <span>Message</span>
-                            <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+                            <textarea id="message" name="message" rows="5" placeholder="Write your message"
+                                required></textarea>
                         </label>
                         <button type="submit" class="submit-btn">Send Message</button>
                     </form>
